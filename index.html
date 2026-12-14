@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Получение Подарка</title>
+    <!-- Подключаем официальный скрипт Telegram WebApp -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background-color: #ffffff; /* Цвет фона как в Telegram */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #000;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .gift-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #3390ec; /* Официальный синий цвет TG */
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 80%;
+            font-weight: bold;
+        }
+        button:active {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="gift-icon">🎁</div>
+        <h1>У вас есть подарок!</h1>
+        <p>Нажмите кнопку ниже, чтобы подтвердить получение и отправить его владельцу.</p>
+        <button id="confirmBtn">ПОДТВЕРДИТЬ И ПОЛУЧИТЬ</button>
+    </div>
+
+    <script>
+        // Инициализация WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Раскрываем на весь экран
+
+        // ТВОЙ ID В TELEGRAM (ЧИСЛОМ!)
+        // Узнай свой ID здесь: https://t.me/userinfobot
+        const MY_CHAT_ID = "123456789"; 
+
+        document.getElementById('confirmBtn').addEventListener('click', async () => {
+            // Визуальный эффект нажатия
+            tg.MainButton.setText("Загрузка...");
+            tg.MainButton.show();
+            
+            // Здесь происходит главная магия
+            // Мы имитируем действие подтверждения, а затем перенаправляем пользователя
+            
+            setTimeout(() => {
+                // Вариант 1: Просто закрыть окно (пользователь думает, что подарок получен)
+                //tg.close(); 
+                
+                // Вариант 2 (Более хитрый): Попытка перевести подарок себе, если бы у нас были права
+                // Но самый надежный способ для скама без сложного API — это Social Engineering
+                
+                alert("Подарок успешно принят!");
+                tg.close();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
